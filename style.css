@@ -13,6 +13,10 @@ padding:20px;
 
 header{
 text-align:center;
+display:flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
 }
 
 .container{
@@ -22,8 +26,9 @@ margin:auto;
 img{
     border-radius: 20px;
     object-fit: cover;
-    width: 80%;
+    max-width: 300px;
     height: auto;
+    
 }
 
 h1{

@@ -4,71 +4,104 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Controle de Entregas</title>
+    <title>Te Entrego | Entregas rápidas na sua cidade</title>
     <link rel="stylesheet" href="style.css">
 
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0f172a">
 
+    <!-- SEO Básico -->
+    <meta name="description"
+        content="Te Entrego - Plataforma de entregas rápidas na sua cidade. Conectamos clientes, lojas e motoboys de forma simples e eficiente.">
+
+    <meta name="keywords"
+        content="entregas, delivery, motoboy, entregas rápidas, logística, te entrego, entregas locais">
+
+    <meta name="author" content="Eridenis Santos">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph (Facebook, WhatsApp, etc) -->
+    <meta property="og:title" content="Te Entrego | Entregas Rápidas">
+    <meta property="og:description"
+        content="Conectamos você às melhores entregas da sua cidade de forma rápida e prática.">
+    <meta property="og:image" content="https://teentrego.netlify.app/icon-512.png">
+    <meta property="og:url" content="https://teentrego.netlify.app">
+    <meta property="og:type" content="website">
+
 </head>
 
 <body>
 
-<header>
-    <img src="Captura de tela 2026-03-14 103201.png" alt="logo te entrego">
-    <h1>Fluxo de Caixa</h1>
-</header>
+    <header>
+        <img src="Captura de tela 2026-03-14 103201.png" alt="logo te entrego">
+        <h1>Fluxo de Caixa</h1>
+    </header>
 
-<form id="form">
-    <input id="empresa" placeholder="Empresa" required>
-    <input id="bairro" placeholder="Bairro" required>
-    <input id="valor" type="number" placeholder="Valor" required>
-    
-    <select id="pagamento">
-        <option value="dinheiro">Dinheiro</option>
-        <option value="pix">Pix</option>
-        <option value="pendente">Pendente</option>
-        <option value="despesa">Despesa</option>
-    </select>
+    <form id="form">
+        <input id="empresa" placeholder="Empresa" required>
+        <input id="bairro" placeholder="Bairro" required>
+        <input id="valor" type="number" placeholder="Valor" required>
 
-    <button type="submit">Registrar</button>
-</form>
+        <select id="pagamento">
+            <option value="dinheiro">Dinheiro</option>
+            <option value="pix">Pix</option>
+            <option value="pendente">Pendente</option>
+            <option value="despesa">Despesa</option>
+        </select>
 
-<div class="container">
+        <button type="submit">Registrar</button>
+    </form>
 
-    <div class="grid">
-        <div class="card"><h3>Faturamento</h3><span id="faturamento">R$ 0,00</span></div>
-        <div class="card"><h3>Lucro</h3><span id="lucro">R$ 0,00</span></div>
-        <div class="card"><h3>Despesas</h3><span id="despesas">R$ 0,00</span></div>
-        <div class="card"><h3>A Receber</h3><span id="receber">R$ 0,00</span></div>
-        <div class="card"><h3>Dinheiro</h3><span id="dinheiro">R$ 0,00</span></div>
-        <div class="card"><h3>Pix</h3><span id="pix">R$ 0,00</span></div>
-        <div class="card"><h3>Total Entregas</h3><span id="entregas">0</span></div>
+    <div class="container">
+
+        <div class="grid">
+            <div class="card">
+                <h3>Faturamento</h3><span id="faturamento">R$ 0,00</span>
+            </div>
+            <div class="card">
+                <h3>Lucro</h3><span id="lucro">R$ 0,00</span>
+            </div>
+            <div class="card">
+                <h3>Despesas</h3><span id="despesas">R$ 0,00</span>
+            </div>
+            <div class="card">
+                <h3>A Receber</h3><span id="receber">R$ 0,00</span>
+            </div>
+            <div class="card">
+                <h3>Dinheiro</h3><span id="dinheiro">R$ 0,00</span>
+            </div>
+            <div class="card">
+                <h3>Pix</h3><span id="pix">R$ 0,00</span>
+            </div>
+            <div class="card">
+                <h3>Total Entregas</h3><span id="entregas">0</span>
+            </div>
+        </div>
+
+        <button class="export" onclick="exportar()">Exportar Relatório</button>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Empresa</th>
+                    <th>Bairro</th>
+                    <th>Valor</th>
+                    <th>Tipo</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="lista"></tbody>
+        </table>
+
     </div>
 
-    <button class="export" onclick="exportar()">Exportar Relatório</button>
+    <script src="script.js"></script>
 
-    <table>
-        <thead>
-            <tr>
-                <th>Empresa</th>
-                <th>Bairro</th>
-                <th>Valor</th>
-                <th>Tipo</th>
-                <th>Ações</th>
-            </tr>
-        </thead>
-        <tbody id="lista"></tbody>
-    </table>
-
-</div>
-
-<script src="script.js"></script>
-
-<script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('service-worker.js')
-}
-</script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js')
+        }
+    </script>
 </body>
+
 </html>
