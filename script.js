@@ -88,6 +88,13 @@ function exportar(){
     link.download = nomeArquivo
     link.click()
 }
+function limparTudo(){
+    if(confirm("Tem certeza que deseja apagar TODOS os dados?")){
+        localStorage.removeItem('dados')
+        dados = []
+        atualizar()
+    }
+}
 
 function remover(index){
     if(confirm("Deseja excluir este registro?")){
