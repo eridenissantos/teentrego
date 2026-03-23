@@ -64,6 +64,12 @@ function atualizar(){
 function exportar(){
     let texto = "RELATÓRIO DO DIA\n\n"
 
+    // ✅ CRIAR DATA E HORA
+    const agora = new Date()
+    const hora = agora.toTimeString().split(' ')[0].replace(/:/g, '-')
+
+    const nomeArquivo = `relatorio_${agora.getFullYear()}-${agora.getMonth()+1}-${agora.getDate()}_${hora}.txt`
+
     dados.forEach(d=>{
         texto += `${d.empresa} - ${d.bairro} - ${moeda(d.valor)} - ${d.tipo}\n`
     })
@@ -75,10 +81,11 @@ function exportar(){
     texto += "A Receber: " + document.getElementById('receber').innerText + "\n"
     texto += "Total Entregas: " + document.getElementById('entregas').innerText + "\n"
 
-    const blob = new Blob([texto], { type: 'text/plain' })
+    const blob = new Blob(["\uFEFF" + texto], { type: 'text/plain;charset=utf-8;' })
+
     const link = document.createElement('a')
     link.href = URL.createObjectURL(blob)
-    link.download = 'relatorio.txt'
+    link.download = nomeArquivo
     link.click()
 }
 

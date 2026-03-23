@@ -23,17 +23,21 @@ align-items: center;
 max-width:1100px;
 margin:auto;
 }
-img{
-    border-radius: 20px;
-    object-fit: cover;
+header img{
     max-width: 300px;
+    object-fit: cover;
     height: auto;
-    
+    border-radius: 20px;
 }
+
 
 h1{
 margin-bottom:20px;
 font-size:28px;
+background-color: #263246;
+padding: 10px;
+border-radius: 10px;
+width: 100%;
 }
 
 .grid{
@@ -127,4 +131,19 @@ background:#334155;
 
 tr:nth-child(even){
 background:#263246;
+}
+
+footer{
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    color: green;
+    background-color: #334155;
+    margin-top: 50px;
+}
+footer a{
+    color: #94a3b8;
+    text-decoration: none;
 }
